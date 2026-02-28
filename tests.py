@@ -1,0 +1,7 @@
+import sys
+import os
+import subprocess
+tests = ["perMACHINE.py 20 -s 2 192.168.10.1:3030 3 192.168.2.3:8080 4 192.168.20.54:2014 ","d:/crs/perMACHINE.py 20 192.168.10.1:3030"]
+for test in tests :
+    subprocess.run(test,capture_output=True,text=True)#test 3 
+    print()
