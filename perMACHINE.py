@@ -55,5 +55,6 @@ if len(args)>1:
 cmds = [a + b for a,b in zip(cmds,ips)] 
 
 print(cmds)
+#os.system('&'.join(cmds))
 
 
