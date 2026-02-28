@@ -29,7 +29,7 @@ def networks(args):
 
 filename= 'machine.py'
 cmds = []
-args = ["-","20","-s","2","1.1:10","5","2.2.2:30","1","1.1.2:55"]#sys.argv
+args =sys.argv# ["-","20","-s","2","1.1:10","5","2.2.2:30","1","1.1.2:55"]#
 n = int(args[1])
 i = 0
 c= 'A'
@@ -38,9 +38,9 @@ while True :
     n-=1
     cmds.append("./mchine.py "+ c +" ")
     c =chr(ord(c) + 1)
-    if c == 'Z':
+    if c == 'G':
         c = 'a'
-    if n == 0 or c == 'z' :
+    if n == 0 or c == "g" :
         break
 
 if len(args)>1: 
@@ -50,9 +50,10 @@ if len(args)>1:
             
             
         case _:
-            ips = genIps(n,args[3])
+            ips = genIps(n,args[2])
 
 cmds = [a + b for a,b in zip(cmds,ips)] 
 
 print(cmds)
+
 
