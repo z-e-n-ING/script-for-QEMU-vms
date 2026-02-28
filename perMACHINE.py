@@ -1,14 +1,13 @@
 
 import sys
 import os
-def genIps(n,ip):
+def genIps(n:int,ip:str):
     ip,port = ip.split(':')
     ide = int(ip.split('.')[-1])
     core = ip[:-1]
     nets=[]
 
 
-    n = 20
     ides = [ide + i for i in range(n)]
 
     sides = [str(i) for i in ides]
@@ -17,33 +16,23 @@ def genIps(n,ip):
         nets += [i +':'+port]
     return nets
 
-# def networks(args):
-#     l =[]
-    
-#     for i in range(0,len(args),2):
-#         m,nets =args[i] , args[i+1]
-#         l.append((m,nets))
-#     for e in l :
-        
-        
+def networks(args):
+    l =[]
+    net = []
+    for i in range(0,len(args),2):
+        m,nets =args[i] , args[i+1]
+        l.append((m,nets))
+    for e in l :
+        net+=genIps(int(e[0]),e[1])
+    return net
     
 
 filename= 'machine.py'
 cmds = []
-args = sys.argv
+args = []#sys.argv
 n = args[1]
 i = 0
 c= 'A'
-
-if len(args>1): 
-    match args[2]:
-        # case '-s': 
-        #     networks(args[3::])
-            
-            
-        case _:
-            ips = genIps(n,args[3])
-
 
 while True :
     n-=1
@@ -53,7 +42,20 @@ while True :
         c = 'a'
     if n == 0 or c == 'z' :
         break
+
+if len(args>1): 
+    match args[2]:
+        case '-s': 
+            networks(args[3::])
+            
+            
+        case _:
+            ips = genIps(n,args[3])
+
+
+
     
 cmds = [a + b for a,b in zip(cmds,ips)] 
+
 
 
