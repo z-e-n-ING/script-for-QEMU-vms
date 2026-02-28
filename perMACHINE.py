@@ -29,8 +29,8 @@ def networks(args):
 
 filename= 'machine.py'
 cmds = []
-args = []#sys.argv
-n = args[1]
+args = ["-","20","-s","2","1.1:10","5","2.2.2:30","1","1.1.2:55"]#sys.argv
+n = int(args[1])
 i = 0
 c= 'A'
 
@@ -43,19 +43,16 @@ while True :
     if n == 0 or c == 'z' :
         break
 
-if len(args>1): 
+if len(args)>1: 
     match args[2]:
         case '-s': 
-            networks(args[3::])
+            ips = networks(args[3::])
             
             
         case _:
             ips = genIps(n,args[3])
 
-
-
-    
 cmds = [a + b for a,b in zip(cmds,ips)] 
 
-
+print(cmds)
 
