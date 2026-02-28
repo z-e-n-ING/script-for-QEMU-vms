@@ -7,17 +7,17 @@ def genIps(n:int,ip:str):
     ip,port = ip.split(':')
     temp = ip.split('.')
     ide = int(temp.pop())
-    print(temp)
+   
     
     core = ".".join(temp)
-    print(core)
+   
     nets=[]
 
 
     ides = [ide + i for i in range(n)]
     
     sides = [str(i) for i in ides]
-    ips = [core + i for i in sides]
+    ips = [core +'.'+ i for i in sides]
     for i in ips:
         nets += [i +':'+port]
     return nets
@@ -60,7 +60,7 @@ if len(args)>1:
 
 cmds = [a + b for a,b in zip(cmds,ips)] 
 
-#print(cmds)
+print(cmds)
 #os.system('&'.join(cmds))
 
 
